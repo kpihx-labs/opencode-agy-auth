@@ -3,7 +3,7 @@
 > This is the canonical install guide for the `@kpihx-labs/opencode-agy-auth` fork.
 > The upstream `README.md` describes the old npm/`google-agy`/`projectId` flow. For this fork, follow this file.
 
-Fork identity: `@kpihx-labs/opencode-agy-auth` `1.6.0-kpihx.2`.
+Fork identity: `@kpihx-labs/opencode-agy-auth`.
 Canonical branch: `feat/agy-v2-single-account` (HEAD `75208d6` or later).
 The plugin is **loaded from the kernel as a local `file://` plugin** — it is not installed from npm.
 

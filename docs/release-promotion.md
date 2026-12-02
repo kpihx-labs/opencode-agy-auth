@@ -34,7 +34,7 @@ If release-please has an open PR titled `chore(main): release X.Y.Z-alpha.N`, cl
 Push the promotion commit to `main`. release-please re-reads the config, sees `prerelease: false`, and opens a new PR titled `chore(main): release X.Y.Z` (no `-alpha.N`). The changelog covers everything since the last stable tag (or, on the first promotion, since the `.release-please-manifest.json` anchor).
 
 ```bash
-git push origin main
+git push gitlab main && git push github main
 ```
 
 If there are no new Conventional Commits since the last alpha tag, release-please will NOT open a stable PR. In that case, push a no-op Conventional Commit (e.g. `docs: note stable promotion`) to give release-please something to release, OR force a specific version by adding `"release-as": "X.Y.Z"` to `.release-please-config.json` temporarily.
@@ -63,7 +63,7 @@ Commit:
 ```bash
 git add .release-please-config.json .release-please-manifest.json
 git commit -m "chore(release): resume alpha track from X.Y.Z"
-git push origin main
+git push gitlab main && git push github main
 ```
 
 Next `feat:` or `fix:` on `main` opens a release PR for `X.Y.Z+1-alpha.1` (or `X.(Y+1).0-alpha.1` if a `feat:` lands).
@@ -72,8 +72,8 @@ Next `feat:` or `fix:` on `main` opens a release PR for `X.Y.Z+1-alpha.1` (or `X
 
 - Keep alpha cycles short (hours to a few days). Long alpha accumulates changelog noise.
 - Do not cherry-pick individual alphas to stable. The stable release is the alpha HEAD plus the promotion. For a partial stable, cut a hotfix branch instead.
-- `BREAKING CHANGE:` during alpha is fine - release-please bumps the major coordinate even in alpha (`1.2.0-alpha.N` -> `2.0.0-alpha.N+1`).
-- To roll back a bad stable: delete the tag (`git push origin :refs/tags/X.Y.Z`), `npm unpublish` within 72h OR `npm deprecate` after, and reset `main` to the prior commit, then re-edit the manifest back to the prior version.
+- `BREAKING CHANGE:` during alpha is fine - release-please bumps the major coordinate even in alpha (`X.Y.Z-alpha.N` -> `(X+1).0.0-alpha.N+1`).
+- To roll back a bad stable: delete the tag (`git push gitlab :refs/tags/X.Y.Z && git push github :refs/tags/X.Y.Z`), `npm unpublish` within 72h OR `npm deprecate` after, and reset `main` to the prior commit, then re-edit the manifest back to the prior version.
 
 ## Pinning a specific version via `release-as`
 
@@ -90,7 +90,7 @@ release-please computes the next version from Conventional Commits since the las
 
 `release-as` pins EVERY subsequent release until it is removed. After the pinned tag exists, you MUST remove the override or every future release stays at `X.Y.Z`.
 
-1. Verify the tag exists: `git fetch --tags origin && git tag --list 'X.Y.Z*'` must print `X.Y.Z-alpha.N`.
+1. Verify the tag exists: `git fetch --tags github && git tag --list 'X.Y.Z*'` must print `X.Y.Z-alpha.N`.
 2. Edit `.release-please-config.json`. Remove the `"release-as": "X.Y.Z"` line (fix the trailing comma situation on the previous key).
 3. Commit: `chore(release): remove release-as override after X.Y.Z release`.
 4. Open a PR, merge. release-please resumes commit-driven bumps from the anchor written in `.release-please-manifest.json` by the pinned release.
